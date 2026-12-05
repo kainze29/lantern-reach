@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Lantern Reach - a space exploration game</title>
+<link rel="stylesheet" href="styles.css">
+<link rel="icon" href="data:,">
+</head>
+<body>
+<main id="stage" aria-label="The Lantern Reach game">
+  <section id="map-wrap">
+    <canvas id="map" width="892" height="720"></canvas>
+    <div id="resource-bar" aria-label="Ship resources">
+      <div class="chip fuel-chip"><span class="chip-label">FUEL</span><span id="fuel-num">150</span><span class="chip-max">/ 180</span>
+        <span class="bar"><span id="fuel-bar"></span></span></div>
+      <div class="chip"><span class="chip-label">HULL</span><span id="hull-num">100</span><span class="chip-max">%</span></div>
+      <div class="chip amber"><span class="chip-label">SAMPLES</span><span id="samples-num">0</span><span class="chip-max">/ 20</span></div>
+      <div class="chip teal"><span class="chip-label">CHARTED</span><span id="charted-num">0</span><span class="chip-max">/ 8</span></div>
+      <div class="chip"><span class="chip-label">DAY</span><span id="day-num">1</span></div>
+    </div>
+    <div id="mission-banner">
+      <strong>Chart 8 wonders · gather 20 samples · return to Lantern Dock.</strong>
+      <span>Every burn is a route decision: far planets pay more and cost more fuel.</span>
+    </div>
+    <div id="toast" role="status"></div>
+    <div id="controls-hint">WASD / hold mouse: thrust &nbsp;·&nbsp; SHIFT boost &nbsp;·&nbsp; SPACE brake &nbsp;·&nbsp; click a planet: plot course &nbsp;·&nbsp; T autopilot &nbsp;·&nbsp; E scan</div>
+    <div id="overlay" hidden>
+      <div id="overlay-card">
+        <p id="overlay-kicker">SURVEY COMPLETE</p>
+        <h1 id="overlay-title">The Reach is charted</h1>
+        <p id="overlay-body"></p>
+        <div id="overlay-stats"></div>
+        <button id="overlay-button" type="button">Fly a new survey</button>
+      </div>
+    </div>
+    <div id="help" hidden>
+      <div id="help-card">
+        <h2>How to explore</h2>
+        <p>Thrust with <b>W A S D</b> or hold the mouse toward where you want to go. Your ship drifts, and big planets tug at it. <b>SHIFT</b> boosts and drinks fuel, <b>SPACE</b> brakes.</p>
+        <p>Click any planet or site to plot a course: the dashed line shows the distance and the fuel it should cost. Press <b>T</b> for autopilot, which is safe but thirsty.</p>
+        <p>Slow down inside a site's scan ring and press <b>E</b> to scan it. Scans fill the survey log, earn samples, and some sites give fuel, repairs, or a signal to somewhere hidden.</p>
+        <p>Chart <b>8 wonders</b>, collect <b>20 samples</b>, then dock at <b>Lantern Dock</b>. Run dry or break the hull and a tow will haul you home, minus samples.</p>
+        <button id="help-close" type="button">Back to the Reach</button>
+      </div>
+    </div>
+  </section>
+  <aside id="panel">
+    <header>
+      <p class="eyebrow">SURVEY SKIFF · SS LAMPREY</p>
+      <h1>THE LANTERN<br>REACH</h1>
+      <p class="sub">One ship, nine planets, and a logbook that only fills if you go.</p>
+    </header>
+    <section id="target-card">
+      <p class="card-label">PLOTTED COURSE</p>
+      <h2 id="target-name">Veyra, the Glass Ocean</h2>
+      <p id="target-desc">A world-wide sea under a permanent dawn.</p>
+      <div id="target-meta">
+        <span>DIST <b id="target-dist">0</b></span>
+        <span>EST. FUEL <b id="target-fuel">0</b></span>
+        <span>YIELD <b id="target-yield">3 samples</b></span>
+      </div>
+      <div id="target-actions">
+        <button id="autopilot-btn" type="button">Autopilot (T)</button>
+        <button id="scan-btn" type="button">Scan (E)</button>
+      </div>
+      <p id="scan-status">Fly into the scan ring, slow down, then scan.</p>
+    </section>
+    <section id="log-card">
+      <div id="log-head"><p class="card-label">SURVEY LOG</p><span id="log-count">0 entries</span></div>
+      <ol id="log-list"></ol>
+    </section>
+    <footer id="panel-foot">
+      <button id="help-btn" type="button">Help (H)</button>
+      <button id="pause-btn" type="button">Pause (P)</button>
+      <button id="sound-btn" type="button">Sound on (M)</button>
+      <button id="restart-btn" type="button">Restart (R)</button>
+    </footer>
+  </aside>
+</main>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
